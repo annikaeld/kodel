@@ -1,25 +1,14 @@
 export const projects = [
   {
-    slug: "stokk",
-    title: "STOKK",
-    category: "Headless CMS",
-    description: "A website for a local climbing club.",
+    slug: "holidaze",
+    title: "Holidaze",
+    category: "Travel",
+    description: "A travel booking platform.",
     challenge:
-      "The climbing club needed a website where information and news could be updated without editing the website's code.",
+      "Create a platform where users can search for and book travel accommodations.",
     solution:
-      "I built a frontend connected to WordPress as a headless CMS, allowing content to be managed separately from the website.",
-    githubUrl: "https://github.com/annikaeld/STOKK",
-  },
-  {
-    slug: "bidora",
-    title: "Bidora",
-    category: "Auction platform",
-    description: "An online auction platform.",
-    challenge:
-      "Create an auction platform where users can browse listings and participate in bidding.",
-    solution:
-      "Built a frontend that connects to an API to display listings and support bidding.",
-    githubUrl: "https://github.com/annikaeld/Bidora",
+      "Built a frontend that connects to an API to display available accommodations and support the booking process.",
+    githubUrl: "https://github.com/annikaeld/Holidaze",
   },
   {
     slug: "found",
@@ -33,14 +22,25 @@ export const projects = [
     githubUrl: "https://github.com/annikaeld/Found",
   },
   {
-    slug: "holidaze",
-    title: "Holidaze",
-    category: "Travel",
-    description: "A travel booking platform.",
+    slug: "bidora",
+    title: "Bidora",
+    category: "Auction platform",
+    description: "An online auction platform.",
     challenge:
-      "Create a platform where users can search for and book travel accommodations.",
+      "Create an auction platform where users can browse listings and participate in bidding.",
     solution:
-      "Built a frontend that connects to an API to display available accommodations and support the booking process.",
-    githubUrl: "https://github.com/annikaeld/Holidaze",
+      "Built a frontend that connects to an API to display listings and support bidding.",
+    githubUrl: "https://github.com/annikaeld/Bidora",
+  },
+  {
+    slug: "stokk",
+    title: "STOKK",
+    category: "Headless CMS",
+    description: "A website for a local climbing club.",
+    challenge:
+      "The climbing club needed a website where information and news could be updated without editing the website's code.",
+    solution:
+      "I built a frontend connected to WordPress as a headless CMS, allowing content to be managed separately from the website.",
+    githubUrl: "https://github.com/annikaeld/STOKK",
   },
 ];
