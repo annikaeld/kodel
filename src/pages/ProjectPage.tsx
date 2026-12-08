@@ -12,9 +12,25 @@ export default function ProjectPage() {
 
   return (
     <main>
-      <h1>{project.title}</h1>
-      <p>{project.category}</p>
-      <p>{project.description}</p>
+      <article>
+        <h1>{project.title}</h1>
+        <p>{project.category}</p>
+        <p>{project.description}</p>
+
+        <section>
+          <h2>The challenge</h2>
+          <p>{project.challenge}</p>
+        </section>
+
+        <section>
+          <h2>The solution</h2>
+          <p>{project.solution}</p>
+        </section>
+
+        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+          View on GitHub
+        </a>
+      </article>
     </main>
   );
 }

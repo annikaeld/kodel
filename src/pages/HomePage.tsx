@@ -14,9 +14,7 @@ export default function HomePage() {
             <h3>{project.title}</h3>
             <p>{project.description}</p>
 
-            <Link to={`/projects/${project.slug}`}>
-              Explore project
-            </Link>
+            <Link to={`/projects/${project.slug}`}>Explore project</Link>
           </article>
         ))}
       </section>
