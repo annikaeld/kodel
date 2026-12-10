@@ -36,6 +36,8 @@
 
   /* Typography */
 
+  --font-logo: "Montserrat Alternates", sans-serif;
+  --font-heading: "Montserrat Alternates", sans-serif;
   --font-primary: "Alegreya Sans", sans-serif;
   --font-mono: "Andale Mono", monospace;
 
@@ -79,8 +81,20 @@ body {
 
 /* Typography */
 
-h1,
-h2,
+h1 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h1);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-h2);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: -0.02em;
+}
+
 h3,
 h4,
 h5,
