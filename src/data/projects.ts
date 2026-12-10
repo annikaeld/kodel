@@ -9,6 +9,7 @@ export const projects = [
     solution:
       "Built a frontend that connects to an API to display available accommodations and support the booking process.",
     githubUrl: "https://github.com/annikaeld/Holidaze",
+    hidden: true,
   },
   {
     slug: "found",
@@ -32,15 +33,38 @@ export const projects = [
       "Built a frontend that connects to an API to display listings and support bidding.",
     githubUrl: "https://github.com/annikaeld/Bidora",
   },
+
   {
     slug: "stokk",
     title: "STOKK",
     category: "Headless CMS",
-    description: "A website for a local climbing club.",
+    description:
+      "A website for a local climbing club, built with headless WordPress.",
     challenge:
-      "The climbing club needed a website where information and news could be updated without editing the website's code.",
+      "The club needed a website where visitors could easily find practical information, while club members could manage content without editing code.",
     solution:
-      "I built a frontend connected to WordPress as a headless CMS, allowing content to be managed separately from the website.",
+      "I created a multi-page website focused on making information about climbing facilities, opening hours, prices and activities easily accessible.",
     githubUrl: "https://github.com/annikaeld/STOKK",
+    sections: [
+      {
+        title: "Technical implementation",
+        description:
+          "Built with HTML, CSS and vanilla JavaScript, the frontend retrieves content through the WordPress REST API. Separating content management from the frontend allows club members to update content independently.",
+      },
+      {
+        title: "Navigation and layout improvements",
+        description:
+          "I replaced the secondary navigation bar with dropdown menus and reduced the size of the header and content imagery. This creates a more compact layout and makes practical information visible earlier on the page.",
+        before: "/images/projects/stokk/menu-before.webp",
+        after: "/images/projects/stokk/menu-after.webp",
+      },
+      {
+        title: "Footer improvements",
+        description:
+          "I reorganised the mobile footer, reduced the size of the social media icons and positioned them below the opening hours to create a clearer visual hierarchy.",
+        before: "/images/projects/stokk/footer-before.webp",
+        after: "/images/projects/stokk/footer-after.webp",
+      },
+    ],
   },
 ];

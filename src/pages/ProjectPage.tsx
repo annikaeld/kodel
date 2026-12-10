@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { projects } from "../data/projects";
+import ImageComparison from "../components/ImageComparison";
 
 export default function ProjectPage() {
   const { slug } = useParams();
@@ -26,6 +27,21 @@ export default function ProjectPage() {
           <h2>The solution</h2>
           <p>{project.solution}</p>
         </section>
+
+        {project.sections?.map((section) => (
+          <section key={section.title}>
+            <h2>{section.title}</h2>
+            <p>{section.description}</p>
+
+            {section.before && section.after && (
+              <ImageComparison
+                before={section.before}
+                after={section.after}
+                title={section.title}
+              />
+            )}
+          </section>
+        ))}
 
         <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
           View on GitHub

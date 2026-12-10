@@ -1,0 +1,27 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Variants */
+
+.logo--full {
+  width: 180px;
+}
+
+.logo--compact {
+  width: 64px;
+}
+
+/* Accessibility */
+
+.logo:focus-visible {
+  outline: 2px solid var(--color-ink-black);
+  outline-offset: 4px;
+}

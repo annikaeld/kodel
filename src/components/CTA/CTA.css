@@ -1,0 +1,126 @@
+/* Base */
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 400;
+
+  color: var(--color-ink-black);
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.cta__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Primary */
+
+.cta--primary {
+  padding: 12px 24px;
+  background-color: var(--color-coral-reef);
+}
+
+.cta--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+/* Ghost */
+
+.cta--ghost {
+  padding: 12px 24px;
+  background-color: var(--color-aqua-mist);
+}
+
+.cta--ghost:hover {
+  background-color: var(--color-ghost-hover);
+}
+
+/* Soft Primary */
+
+.cta--soft-primary {
+  padding: 12px 24px;
+  background-color: var(--color-peach-tint);
+}
+
+.cta--soft-primary:hover {
+  background-color: var(--color-soft-primary-hover);
+}
+
+/* Secondary */
+
+.cta--secondary {
+  padding: 12px 24px;
+  border: 1px solid var(--color-temple-gray);
+}
+
+.cta--secondary:hover {
+  border-color: var(--color-ink-black);
+}
+
+.cta--primary .cta__label,
+.cta--soft-primary .cta__label,
+.cta--secondary .cta__label,
+.cta--ghost .cta__label {
+  padding-inline: 24px;
+}
+
+/* Graphic */
+
+.cta--graphic {
+  padding-left: 16px;
+}
+
+.cta--graphic .cta__icon {
+  width: 48px;
+  height: 48px;
+  background-color: var(--color-aqua-splash);
+  transition: background-color 150ms ease;
+}
+
+.cta--graphic:hover .cta__icon {
+  background-color: var(--color-graphic-hover);
+}
+
+/* Text Link */
+
+.cta--text-link {
+  gap: 8px;
+  padding: 10px;
+}
+
+.cta--text-link .cta__label {
+  text-decoration: underline;
+  text-decoration-thickness: from-font;
+}
+
+.cta--text-link:hover .cta__label {
+  text-decoration-thickness: 11%;
+}
+
+/* Accessibility */
+
+.cta:focus-visible {
+  outline: 2px solid var(--color-ink-black);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta,
+  .cta__icon {
+    transition: none;
+  }
+}
