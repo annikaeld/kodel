@@ -1,7 +1,7 @@
+import { useState } from "react";
 import { projects } from "../../data/projects";
 import CTA from "../CTA/CTA";
 import "./SelectedProjects.css";
-import { useEffect, useRef, useState } from "react";
 
 export default function SelectedProjects() {
   const visibleProjects = projects.filter(
@@ -10,33 +10,7 @@ export default function SelectedProjects() {
 
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const detailsRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const entries = detailsRef.current?.querySelectorAll(".project-entry");
-
-    if (!entries) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const index = Number(entry.target.getAttribute("data-index"));
-
-            setActiveIndex(index);
-          }
-        });
-      },
-      {
-        rootMargin: "-45% 0px -45% 0px",
-        threshold: 0,
-      },
-    );
-
-    entries.forEach((entry) => observer.observe(entry));
-
-    return () => observer.disconnect();
-  }, []);
+  const activeProject = visibleProjects[activeIndex];
 
   return (
     <section
@@ -45,7 +19,7 @@ export default function SelectedProjects() {
       aria-labelledby="projects-heading"
     >
       <div className="selected-projects-header">
-        <h2 id="projects-heading">Selected projects</h2>
+        <h2 id="projects-heading">Selected projects.</h2>
 
         <span className="project-count">
           {String(visibleProjects.length).padStart(2, "0")} projects
@@ -66,29 +40,48 @@ export default function SelectedProjects() {
           ))}
         </div>
 
-        <div className="project-details" ref={detailsRef}>
+        <div id="active-project" className="project-details" aria-live="polite">
+          <article key={activeProject.slug} className="project-entry">
+            <span className="project-number">
+              {String(activeIndex + 1).padStart(2, "0")}
+              {" / "}
+              {String(visibleProjects.length).padStart(2, "0")}
+            </span>
+
+            <h3>{activeProject.title}</h3>
+
+            <p className="project-category">{activeProject.category}</p>
+
+            <p className="project-description">{activeProject.description}</p>
+
+            <CTA to={`/projects/${activeProject.slug}`} variant="graphic">
+              Explore project
+            </CTA>
+          </article>
+        </div>
+
+        <div
+          className="project-navigation"
+          role="group"
+          aria-label="Select project"
+        >
           {visibleProjects.map((project, index) => (
-            <article
+            <button
               key={project.slug}
-              className="project-entry"
-              data-index={index}
+              type="button"
+              className={`project-nav-button ${
+                activeIndex === index ? "is-active" : ""
+              }`}
+              aria-pressed={activeIndex === index}
+              aria-controls="active-project"
+              onClick={() => setActiveIndex(index)}
             >
-              <span className="project-number">
+              <span className="project-nav-number">
                 {String(index + 1).padStart(2, "0")}
-                {" / "}
-                {String(visibleProjects.length).padStart(2, "0")}
               </span>
 
-              <h3>{project.title}</h3>
-
-              <p className="project-category">{project.category}</p>
-
-              <p className="project-description">{project.description}</p>
-
-              <CTA to={`/projects/${project.slug}`} variant="graphic">
-                Explore project
-              </CTA>
-            </article>
+              <span>{project.title}</span>
+            </button>
           ))}
         </div>
       </div>
