@@ -36,9 +36,10 @@
 
   /* Typography */
 
-  --font-logo: "Montserrat Alternates", sans-serif;
+  --font-primary: "Montserrat", sans-serif;
   --font-heading: "Montserrat Alternates", sans-serif;
-  --font-primary: "Alegreya Sans", sans-serif;
+  --font-logo: "Montserrat Alternates", sans-serif;
+  --font-display: "Cormorant Garamond", serif;
   --font-mono: "Andale Mono", monospace;
 
   /* Font weights */
@@ -58,6 +59,9 @@
   --font-size-h6: 1rem;
   --font-size-body: 1.125rem;
   --font-size-small: 0.875rem;
+
+  /* Layout */
+  --page-gutter: clamp(24px, 5vw, 96px);
 }
 
 /* Global reset */
@@ -81,6 +85,16 @@ body {
 
 /* Typography */
 
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  line-height: 1.15;
+}
+
 h1 {
   font-family: var(--font-heading);
   font-size: var(--font-size-h1);
@@ -100,18 +114,6 @@ h4,
 h5,
 h6 {
   font-family: var(--font-primary);
-  margin: 0;
-  line-height: 1.15;
-}
-
-h1 {
-  font-size: var(--font-size-h1);
-  font-weight: var(--font-weight-light);
-}
-
-h2 {
-  font-size: var(--font-size-h2);
-  font-weight: var(--font-weight-regular);
 }
 
 h3 {
