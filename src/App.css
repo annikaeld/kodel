@@ -26,13 +26,3 @@
     grid-template-columns: 1fr;
   }
 }
-
-/* Temporary CTA preview */
-
-.cta-preview {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 24px;
-  padding: 48px;
-}

@@ -1,14 +1,49 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { projects } from "../../data/projects";
 import CTA from "../CTA/CTA";
 import "./SelectedProjects.css";
+import { Link } from "react-router-dom";
 
 export default function SelectedProjects() {
-  const visibleProjects = projects.filter(
-    (project) => project.slug !== "holidaze",
-  );
+  const visibleProjects = projects.filter((project) => !project.hidden);
 
   const [activeIndex, setActiveIndex] = useState(0);
+
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const didSwipe = useRef(false);
+
+  function handleTouchStart(event: React.TouchEvent) {
+    didSwipe.current = false;
+
+    touchStart.current = {
+      x: event.touches[0].clientX,
+      y: event.touches[0].clientY,
+    };
+  }
+
+  function handleTouchEnd(event: React.TouchEvent) {
+    if (!touchStart.current) return;
+
+    const deltaX = event.changedTouches[0].clientX - touchStart.current.x;
+    const deltaY = event.changedTouches[0].clientY - touchStart.current.y;
+
+    touchStart.current = null;
+
+    // Ignore short gestures and vertical scrolling
+    if (Math.abs(deltaX) < 50 || Math.abs(deltaX) <= Math.abs(deltaY) * 1.5) {
+      return;
+    }
+
+    didSwipe.current = true;
+
+    setActiveIndex((current) => {
+      if (deltaX < 0) {
+        return Math.min(current + 1, visibleProjects.length - 1);
+      }
+
+      return Math.max(current - 1, 0);
+    });
+  }
 
   const activeProject = visibleProjects[activeIndex];
 
@@ -19,7 +54,7 @@ export default function SelectedProjects() {
       aria-labelledby="projects-heading"
     >
       <div className="selected-projects-header">
-        <h2 id="projects-heading">Selected projects.</h2>
+        <h2 id="projects-heading">Selected projects</h2>
 
         <span className="project-count">
           {String(visibleProjects.length).padStart(2, "0")} projects
@@ -27,18 +62,39 @@ export default function SelectedProjects() {
       </div>
 
       <div className="project-showcase">
-        <div className="project-visual" aria-hidden="true">
+        <Link
+          to={`/projects/${activeProject.slug}`}
+          className="project-visual"
+          aria-label={`Explore ${activeProject.title}`}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+          onClick={(event) => {
+            if (didSwipe.current) {
+              event.preventDefault();
+              didSwipe.current = false;
+            }
+          }}
+        >
           {visibleProjects.map((project, index) => (
             <div
               key={project.slug}
+              aria-hidden="true"
               className={`project-placeholder ${
                 activeIndex === index ? "is-active" : ""
               }`}
             >
-              {project.title}
+              {project.thumbnail ? (
+                <img
+                  src={project.thumbnail}
+                  alt=""
+                  className="project-teaser"
+                />
+              ) : (
+                project.title
+              )}
             </div>
           ))}
-        </div>
+        </Link>
 
         <div id="active-project" className="project-details" aria-live="polite">
           <article key={activeProject.slug} className="project-entry">

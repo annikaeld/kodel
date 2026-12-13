@@ -27,6 +27,7 @@ export const projects = [
     title: "Bidora",
     category: "Auction platform",
     description: "An online auction platform.",
+    thumbnail: "/images/projects/bidora/bidora-teaser.webp",
     challenge:
       "Create an auction platform where users can browse listings and participate in bidding.",
     solution:
@@ -40,6 +41,7 @@ export const projects = [
     category: "Headless CMS",
     description:
       "A website for a local climbing club, built with headless WordPress.",
+    thumbnail: "/images/projects/stokk/STOKK-teaser.webp",
     challenge:
       "The club needed a website where visitors could easily find practical information, while club members could manage content without editing code.",
     solution:
@@ -50,6 +52,11 @@ export const projects = [
         title: "Technical implementation",
         description:
           "Built with HTML, CSS and vanilla JavaScript, the frontend retrieves content through the WordPress REST API. Separating content management from the frontend allows club members to update content independently.",
+      },
+      {
+        title: "Revisiting STOKK",
+        description:
+          "In December 2026, after completing my frontend studies, I returned to STOKK to evaluate my earlier decisions. Rather than rebuilding the website, I focused on improving usability, responsive design and code maintainability while preserving the existing functionality.",
       },
       {
         title: "Navigation and layout improvements",
@@ -64,6 +71,11 @@ export const projects = [
           "I reorganised the mobile footer, reduced the size of the social media icons and positioned them below the opening hours to create a clearer visual hierarchy.",
         before: "/images/projects/stokk/footer-before.webp",
         after: "/images/projects/stokk/footer-after.webp",
+      },
+      {
+        title: "What I learned",
+        description:
+          "Revisiting an older project gave me a different perspective on frontend development. I had to understand existing code, identify meaningful improvements and avoid introducing new problems. Feedback from user testing helped me reconsider image presentation, while caching issues after deployment highlighted the importance of maintaining a reliable experience for returning visitors.",
       },
     ],
   },
