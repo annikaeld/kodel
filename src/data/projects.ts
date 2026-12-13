@@ -16,6 +16,7 @@ export const projects = [
     title: "Found",
     category: "E-commerce",
     description: "An online store built with React and TypeScript.",
+    thumbnail: "/images/projects/found/found-teaser.svg",
     challenge:
       "Create an online shopping experience where users can easily discover and purchase products.",
     solution:
