@@ -28,7 +28,7 @@ export const projects = [
     title: "Bidora",
     category: "Auction platform",
     description: "An online auction platform.",
-    thumbnail: "/images/projects/bidora/bidora-teaser.webp",
+    thumbnail: "/images/projects/bidora/bidora-teaser.webp?v=2",
     challenge:
       "Create an auction platform where users can browse listings and participate in bidding.",
     solution:
