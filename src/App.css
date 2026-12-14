@@ -26,3 +26,117 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Before / after previews */
+
+.image-comparison {
+  max-width: 680px;
+  margin-block: 32px;
+}
+
+.comparison-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.comparison-thumbnails {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.comparison-thumbnails figure,
+.comparison-full figure {
+  margin: 0;
+  min-width: 0;
+}
+
+.comparison-thumbnails figcaption,
+.comparison-full figcaption {
+  margin-bottom: 8px;
+}
+
+.comparison-thumbnails img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  object-position: top;
+  background-color: var(--color-temple-mist);
+}
+
+.comparison-action {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-small);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* Comparison modal */
+
+.comparison-dialog {
+  width: min(1100px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(20px, 3vw, 40px);
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  color: var(--color-text);
+  overflow-y: auto;
+}
+
+.comparison-dialog::backdrop {
+  background: rgb(17 19 24 / 75%);
+}
+
+.comparison-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.comparison-dialog-header h3 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: var(--font-weight-regular);
+}
+
+.comparison-close {
+  flex-shrink: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font-family: var(--font-mono);
+  cursor: pointer;
+}
+
+.comparison-full {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+}
+
+.comparison-full img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 640px) {
+  .comparison-thumbnails img {
+    height: 120px;
+  }
+
+  .comparison-full {
+    grid-template-columns: 1fr;
+  }
+}

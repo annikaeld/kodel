@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import { projects } from "../data/projects";
 import ImageComparison from "../components/ImageComparison";
+import "./ProjectPage.css";
 
 export default function ProjectPage() {
   const { slug } = useParams();
@@ -12,7 +13,7 @@ export default function ProjectPage() {
   }
 
   return (
-    <main>
+    <main className="project-page">
       <article>
         <h1>{project.title}</h1>
         <p>{project.category}</p>
