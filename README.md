@@ -25,7 +25,9 @@ I revisited the product search experience, introduced sorting and improved how u
 
 ### Bidora
 
-An online auction platform where users can browse listings, create auctions and place bids.
+An online auction platform built with vanilla JavaScript, Tailwind CSS and the Noroff Auction House API.
+
+I fixed a search issue that made active listings disappear when visitors changed the sort order. I also made the minimum bid visible and adjusted the layout to handle long titles and missing images.
 
 - [Project presentation](https://kodel.no/projects/bidora)
 - [GitHub repository](https://github.com/annikaeld/Bidora)

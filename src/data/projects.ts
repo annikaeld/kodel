@@ -79,13 +79,67 @@ export const projects = [
     slug: "bidora",
     title: "Bidora",
     category: "Auction platform",
-    description: "An online auction platform.",
+    description: "An online auction platform built with vanilla JavaScript.",
     thumbnail: "/images/projects/bidora/bidora-teaser.webp?v=2",
+    overview: {
+      src: "/images/projects/bidora/bidora-after-grid.webp",
+      alt: "Bidora’s auction grid with search and sorting controls above three columns of listings.",
+      caption:
+        "Each listing shows the time left, the number of bids and the highest bid in tokens.",
+    },
     challenge:
-      "Create an auction platform where users can browse listings and participate in bidding.",
+      "For Semester Project 2 at Noroff, I built an auction site where anyone could search the listings. Registered users could put items up for auction and bid on other people’s listings using credits.",
     solution:
-      "Built a frontend that connects to an API to display listings and support bidding.",
+      "I built a multi-page site with HTML, Tailwind CSS and vanilla JavaScript, using the Noroff Auction House API. Visitors can compare auctions, open a listing to see its bid history and place a bid once signed in. The profile page brings together the user’s listings, bids and wins.",
     githubUrl: "https://github.com/annikaeld/Bidora",
+    liveUrl: "https://bidora.netlify.app/",
+    sections: [
+      {
+        title: "Where did Selling Santa go?",
+        description:
+          "I could see an active listing called “Selling Santa”. When I searched for “s”, it appeared under “Newest first” and disappeared under “Ending soonest”. In fact, the entire list disappeared. The API returned 100 expired auctions on the first page, and my code filtered them all out. Bidora now fetches the active listings across all pages and searches their titles and descriptions locally. When I repeated the test, both sort orders returned the same 42 listings.",
+      },
+      {
+        title: "Making the sort order clear",
+        description:
+          "My teacher pointed out that “Ends at” and “Created” left visitors guessing which auctions would appear first. I changed the labels to “Ending soonest” and “Newest first”. The button now shows the selected option even when the menu is closed.",
+        before: "/images/projects/bidora/bidora-before-sorting.webp",
+        after: "/images/projects/bidora/bidora-after-sorting.webp",
+      },
+      {
+        title: "One long title, three uneven columns",
+        description:
+          "Switching to “Ending soonest” seemed to fix the uneven columns. When I switched back, I found a listing with a long title and no spaces. That one title was stretching its entire column. I changed the grid so the columns share the available width equally and long text wraps inside the card. I applied the same wrapping rule to titles and descriptions on the listing page.",
+        before: "/images/projects/bidora/bidora-before-grid.webp",
+        after: "/images/projects/bidora/bidora-after-grid.webp",
+      },
+      {
+        title: "What’s the minimum bid?",
+        description:
+          "If the highest bid was 10 tokens, the old form left it to the bidder to work out what to enter. I added “Minimum bid: 11 tokens” above the field and used the same value to validate the bid. The page also tells bidders when they are in the lead and when they have won.",
+        before: "/images/projects/bidora/bidora-before-bidding.webp",
+        after: "/images/projects/bidora/bidora-after-bidding.webp",
+      },
+      {
+        title: "When a photo disappears",
+        description:
+          "I opened an old auction for a Gameboy and found two broken images. The main photo and its thumbnail both relied on the same external link. I added a placeholder for unavailable images and removed broken thumbnails. In the auction grid, Bidora tries the next photo first if the seller has provided more than one.",
+        before: "/images/projects/bidora/bidora-before-broken-image.webp",
+        after: "/images/projects/bidora/bidora-after-broken-image.webp",
+      },
+      {
+        title: "Lining up the four steps",
+        description:
+          "My teacher also noticed that the text in “How it works” started at different heights. I had spent quite a while adjusting the spacing the first time around. This time I used CSS subgrid to give the icons, headings and descriptions shared rows. If one heading wraps, the descriptions still line up.",
+        before: "/images/projects/bidora/bidora-before-how-it-works.webp",
+        after: "/images/projects/bidora/bidora-after-how-it-works.webp",
+      },
+      {
+        title: "What I learned",
+        description:
+          "Two different problems seemed to come and go when I changed the sort order. Checking the API response explained the missing search results. Looking at the longest title in the grid explained the uneven columns. I also had to make a trade-off. Searching locally works well for this small catalogue, but I would revisit that choice if the number of active auctions grew.",
+      },
+    ],
   },
 
   {
