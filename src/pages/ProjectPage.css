@@ -129,15 +129,29 @@
   justify-items: end;
 }
 
-.project-pager span {
+.project-pager span:first-child {
   display: flex;
   align-items: center;
   gap: 6px;
   font: clamp(0.75rem, 2vw, 0.875rem) / 1.5 var(--font-mono);
 }
 
-.project-pager a:is(:hover, :focus-visible) {
+.project-pager a:is(:hover, :focus-visible) span:last-child {
   text-decoration: underline;
   text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.15em;
+}
+
+.project-resources .cta--text-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: inherit;
+  text-underline-offset: 5px;
+}
+
+.project-resources .cta__label {
+  min-width: 9ch;
+  text-align: left;
 }
