@@ -107,3 +107,37 @@
 .project-page .comparison-thumbnails img[src$="-toast.webp"] {
   height: auto;
 }
+
+.project-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: clamp(48px, 6vw, 80px);
+  padding-top: 32px;
+  border-top: 1px solid var(--color-border);
+}
+
+.project-pager a {
+  display: grid;
+  gap: 8px;
+  color: var(--color-text);
+  text-decoration: none;
+  font: italic clamp(2rem, 4vw, 3rem) / 1.1 var(--font-display);
+}
+
+.project-pager a[rel="next"] {
+  justify-items: end;
+}
+
+.project-pager span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: clamp(0.75rem, 2vw, 0.875rem) / 1.5 var(--font-mono);
+}
+
+.project-pager a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-underline-offset: 0.15em;
+}

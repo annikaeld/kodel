@@ -1,4 +1,5 @@
-import { useParams } from "react-router-dom";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Link, useParams } from "react-router-dom";
 import { projects } from "../data/projects";
 import ImageComparison from "../components/ImageComparison";
 import "./ProjectPage.css";
@@ -69,7 +70,38 @@ export default function ProjectPage() {
         <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
           View on GitHub
         </a>
+        <ProjectNavigation slug={project.slug} />
       </article>
     </main>
   );
+  function ProjectNavigation({ slug }: { slug: string }) {
+    const visible = projects.filter((project) => !project.hidden);
+    const index = visible.findIndex((project) => project.slug === slug);
+    const total = visible.length;
+
+    if (index === -1 || total < 2) return null;
+
+    const previous = visible[(index - 1 + total) % total];
+    const next = visible[(index + 1) % total];
+
+    return (
+      <nav className="project-pager" aria-label="Project navigation">
+        <Link to={`/projects/${previous.slug}`} rel="prev">
+          <span>
+            <ArrowLeft size={16} aria-hidden="true" />
+            Previous project
+          </span>
+          {previous.title}
+        </Link>
+
+        <Link to={`/projects/${next.slug}`} rel="next">
+          <span>
+            Next project
+            <ArrowRight size={16} aria-hidden="true" />
+          </span>
+          {next.title}
+        </Link>
+      </nav>
+    );
+  }
 }
