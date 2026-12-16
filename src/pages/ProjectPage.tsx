@@ -19,6 +19,28 @@ export default function ProjectPage() {
         <p>{project.category}</p>
         <p>{project.description}</p>
 
+        {project.liveUrl && (
+          <div className="project-resources">
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              Visit live site ↗
+            </a>
+            <a
+              href={project.githubUrl + "#readme"}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Read the README ↗
+            </a>
+          </div>
+        )}
+
+        {project.overview && (
+          <figure className="project-overview">
+            <img src={project.overview.src} alt={project.overview.alt} />
+            <figcaption>{project.overview.caption}</figcaption>
+          </figure>
+        )}
+
         <section>
           <h2>The challenge</h2>
           <p>{project.challenge}</p>

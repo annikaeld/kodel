@@ -15,13 +15,65 @@ export const projects = [
     slug: "found",
     title: "Found",
     category: "E-commerce",
-    description: "An online store built with React and TypeScript.",
+    description: "An online shop built with React and TypeScript.",
     thumbnail: "/images/projects/found/found-teaser.svg",
+    overview: {
+      src: "/images/projects/found/found-overview.webp",
+      alt: "Found shop with search and sorting controls above a grid of product cards.",
+      caption:
+        "The updated shop lets shoppers compare prices, discounts and ratings while they search.",
+    },
     challenge:
-      "Create an online shopping experience where users can easily discover and purchase products.",
+      "For my JavaScript Frameworks assignment at Noroff, I built a shop using the Noroff Online Shop API. One requirement was to show clickable search matches in a separate list as the user typed.",
     solution:
-      "Built a React and TypeScript application with product search, filtering, a shopping cart and checkout flow.",
+      "I built the shop with React and TypeScript. Shoppers can open a product, read reviews, add items to their cart and complete a simulated checkout. I used Zustand and local storage to keep the cart between visits.",
     githubUrl: "https://github.com/annikaeld/Found",
+    liveUrl: "https://found-found.netlify.app/",
+    sections: [
+      {
+        title: "One search, two lists",
+        description:
+          "When I revisited Found, I tried searching for “per”. The three matches appeared above the full catalogue, pushing the product cards down the page. The list showed names and images, so comparing prices still meant finding each item in the catalogue or opening its page. I changed the search to filter the cards directly, so the same three matches now appear with prices and ratings.",
+        before: "/images/projects/found/found-before-search.webp",
+        after: "/images/projects/found/found-after-search.webp",
+      },
+      {
+        title: "When nothing matches",
+        description:
+          "The problem was clearest when a search returned no results. The page told me there were no matches, yet I could still see every product. I now show a short explanation and a single button that brings back the full selection.",
+        before: "/images/projects/found/found-before-no-results.webp",
+        after: "/images/projects/found/found-after-no-results.webp",
+      },
+      {
+        title: "Keeping search and sorting choices",
+        description:
+          "I added sorting by rating and price, using the price the shopper actually pays after discounts. I store the search term and sort order in the URL with React Router’s useSearchParams. Shoppers can open a product, go back and continue comparing the same results. They can also share that view by copying the link.",
+      },
+      {
+        title: "Less repetition on mobile",
+        description:
+          "My teacher pointed out how often the word “product” appeared on a small screen. I kept “Products” in the navigation, shortened the search label to “Search” and used “Name or tag” to explain what people can search for. I also reduced the spacing to give the product cards more room.",
+        before: "/images/projects/found/found-before-mobile-search.webp",
+        after: "/images/projects/found/found-after-mobile-search.webp",
+      },
+      {
+        title: "Clearer cart notifications",
+        description:
+          "My teacher also suggested adding colour to the notifications. I used Sonner’s richColors option and changed the removal message from a success notification to an information notification. Adding an item now shows a green tick, while removing one shows a blue information icon. The text still explains what happened without relying on colour.",
+        before: "/images/projects/found/found-before-toast.webp",
+        after: "/images/projects/found/found-after-toast.webp",
+      },
+      {
+        title: "Dependency updates",
+        description:
+          "An npm audit reported 31 vulnerabilities, including two critical ones. I ran npm audit fix without forcing upgrades. The next audit reported zero known vulnerabilities and the production build passed.",
+      },
+      {
+        title: "What I learned",
+        description:
+          "The original search met the assignment requirements. Revisiting it showed me how much the design of a search result depends on what the person wants to do next. A name and a thumbnail may be enough to recognise an item. Comparing prices takes more information, and keeping the search in the URL makes it easier to pick up where you left off.",
+      },
+    ],
   },
   {
     slug: "bidora",
