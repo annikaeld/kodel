@@ -93,42 +93,44 @@ export const projects = [
     title: "STOKK",
     category: "Headless CMS",
     description:
-      "A website for a local climbing club, built with headless WordPress.",
+      "A website for Stord Tinde- og Klatreklubb, my local climbing club.",
     thumbnail: "/images/projects/stokk/STOKK-teaser.webp",
+    overview: {
+      src: "/images/projects/stokk/stokk-overview.webp",
+      alt: "STOKK homepage with a mountain panorama, a welcome message and three recent news stories.",
+      caption:
+        "The homepage combines a short introduction to the climbing club with the latest news from WordPress.",
+    },
     challenge:
-      "The club needed a website where visitors could easily find practical information, while club members could manage content without editing code.",
+      "For my first-year project exam at Noroff, I was asked to build a blog using a headless CMS. I chose my local climbing club because it gave me two different needs to consider. Visitors wanted to know when they could climb, where to go and what it would cost. Club members needed a way to keep that information up to date.",
     solution:
-      "I created a multi-page website focused on making information about climbing facilities, opening hours, prices and activities easily accessible.",
+      "I built a multi-page website with HTML, CSS and JavaScript. Club members manage the content in WordPress, and the frontend retrieves it through the WordPress REST API. Visitors can go straight to practical information or browse recent news on the homepage.",
     githubUrl: "https://github.com/annikaeld/STOKK",
+    liveUrl: "https://stokk.org/",
     sections: [
       {
-        title: "Technical implementation",
+        title: "Finding the climbing hall",
         description:
-          "Built with HTML, CSS and vanilla JavaScript, the frontend retrieves content through the WordPress REST API. Separating content management from the frontend allows club members to update content independently.",
-      },
-      {
-        title: "Revisiting STOKK",
-        description:
-          "In December 2026, after completing my frontend studies, I returned to STOKK to evaluate my earlier decisions. Rather than rebuilding the website, I focused on improving usability, responsive design and code maintainability while preserving the existing functionality.",
-      },
-      {
-        title: "Navigation and layout improvements",
-        description:
-          "I replaced the secondary navigation bar with dropdown menus and reduced the size of the header and content imagery. This creates a more compact layout and makes practical information visible earlier on the page.",
+          "On the directions page, the large photo of the entrance pushed the directions themselves further down the page. I kept the photo so first-time visitors could recognise the building, but reduced its height. I also replaced the second row of navigation links with dropdown menus and added keyboard support so visitors can close a menu with Escape.",
         before: "/images/projects/stokk/menu-before.webp",
         after: "/images/projects/stokk/menu-after.webp",
       },
       {
-        title: "Footer improvements",
+        title: "Opening hours on mobile",
         description:
-          "I reorganised the mobile footer, reduced the size of the social media icons and positioned them below the opening hours to create a clearer visual hierarchy.",
+          "In the original mobile footer, the Facebook and Instagram icons were almost as prominent as the club logo. I made the icons smaller and placed them side by side below the opening hours. The logo, opening hours and social links now follow a single reading order.",
         before: "/images/projects/stokk/footer-before.webp",
         after: "/images/projects/stokk/footer-after.webp",
       },
       {
+        title: "Making the CSS easier to maintain",
+        description:
+          "When I returned to the project, it took time to work out which styles belonged to the menu and which affected other parts of the site. I moved the navigation and footer styles into their own files, navigation.css and footer.css. That gives me a clearer starting point when I need to change either component.",
+      },
+      {
         title: "What I learned",
         description:
-          "Revisiting an older project gave me a different perspective on frontend development. I had to understand existing code, identify meaningful improvements and avoid introducing new problems. Feedback from user testing helped me reconsider image presentation, while caching issues after deployment highlighted the importance of maintaining a reliable experience for returning visitors.",
+          "Working on a site my own club uses has changed how I approach maintenance. Feedback from user testing made me reconsider how much space images should take up. After deployment, caching issues also reminded me to check what returning visitors see when their browser has already loaded an earlier version of the site.",
       },
     ],
   },
