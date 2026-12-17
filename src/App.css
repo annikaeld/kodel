@@ -140,3 +140,21 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* 404 page */
+
+.not-found {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+  padding: clamp(64px, 10vw, 144px) var(--page-gutter);
+}
+
+.not-found p {
+  font: italic clamp(6rem, 14vw, 12rem) / 0.9 var(--font-display);
+}
+
+.not-found h1 {
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 400;
+}

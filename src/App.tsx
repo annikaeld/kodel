@@ -4,6 +4,7 @@ import HomePage from "./pages/HomePage";
 import ProjectPage from "./pages/ProjectPage";
 import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
+import NotFound from "./pages/NotFound";
 import "./App.css";
 
 function App() {
@@ -39,6 +40,7 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/projects/:slug" element={<ProjectPage />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowRight, Copy } from "lucide-react";
+import { ArrowLeft, ArrowRight, Copy, Share2 } from "lucide-react";
 import { Link, useParams } from "react-router-dom";
 import { projects } from "../data/projects";
 import ImageComparison from "../components/ImageComparison";
+import NotFound from "./NotFound";
 import "./ProjectPage.css";
 import "../components/CTA/CTA.css";
 
@@ -12,7 +13,7 @@ export default function ProjectPage() {
   const project = projects.find((project) => project.slug === slug);
 
   if (!project) {
-    return <h1>Project not found</h1>;
+    return <NotFound />;
   }
 
   return (
@@ -37,7 +38,7 @@ export default function ProjectPage() {
             Read the README ↗
           </a>
 
-          <CopyLink key={project.slug} />
+          <ShareProject key={project.slug} title={project.title} />
         </div>
 
         {project.overview && (
@@ -112,32 +113,48 @@ function ProjectNavigation({ slug }: { slug: string }) {
   );
 }
 
-function CopyLink() {
-  const [label, setLabel] = useState("Copy link");
+function ShareProject({ title }: { title: string }) {
+  const canShare = typeof navigator.share === "function";
+  const Icon = canShare ? Share2 : Copy;
+  const [feedback, setFeedback] = useState("");
 
   useEffect(() => {
-    if (label === "Copy link") return;
+    if (!feedback) return;
 
-    const timer = window.setTimeout(() => setLabel("Copy link"), 2500);
+    const timer = window.setTimeout(() => setFeedback(""), 2500);
     return () => window.clearTimeout(timer);
-  }, [label]);
+  }, [feedback]);
 
-  async function handleCopy() {
+  async function handleClick() {
+    const url = window.location.href;
+
+    if (canShare) {
+      try {
+        await navigator.share({ title, url });
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") {
+          return;
+        }
+        setFeedback("Share failed");
+      }
+      return;
+    }
+
     try {
-      await navigator.clipboard.writeText(window.location.href);
-      setLabel("Copied!");
+      await navigator.clipboard.writeText(url);
+      setFeedback("Copied!");
     } catch {
-      setLabel("Copy failed");
+      setFeedback("Copy failed");
     }
   }
 
   return (
-    <button type="button" className="cta cta--text-link" onClick={handleCopy}>
-      <span className="cta__label" role="status">
-        {label}
+    <button type="button" className="cta cta--text-link" onClick={handleClick}>
+      <span className="cta__label" aria-live="polite">
+        {feedback || (canShare ? "Share project" : "Copy link")}
       </span>
       <span className="cta__icon" aria-hidden="true">
-        <Copy size={16} />
+        <Icon size={16} />
       </span>
     </button>
   );
