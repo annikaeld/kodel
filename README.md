@@ -1,6 +1,6 @@
 # Kodel
 
-[![Kodel screenshot](./image.png)](kodel.no)
+[![Kodel screenshot](./image.png)](https://kodel.no/)
 
 A personal frontend development portfolio built as part of my final portfolio assignment at Noroff School of Technology and Digital Media.
 
